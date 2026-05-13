@@ -1,0 +1,46 @@
+# Streamlit configuration for DQP
+# ------------------------------------------------------------------
+# This file fixes a production bug where the app would restart mid-
+# scan because the file-watcher was observing the files/ directory
+# — where the engine writes .parquet files during parquet conversion
+# of large xlsx sources (e.g. catalogue_articles.xlsx). Each write
+# triggered a rerun that killed the scan, so scans never completed.
+
+[server]
+# Keep hot-reload disabled in production: scans can take minutes and
+# ANY file change in the watched tree would otherwise kill the scan.
+# Set STREAMLIT_SERVER_RUN_ON_SAVE=true only in local dev.
+runOnSave = false
+
+# Poll watcher is required inside Podman/containers where inotify does
+# not work reliably across bind mounts.
+fileWatcherType = "poll"
+
+# Folders whose changes should NOT trigger a rerun.
+# Streamlit watches the project root by default; excluding `files` stops
+# parquet writes (and CSV snapshots) from restarting the app mid-scan.
+folderWatchBlacklist = [
+    "files",
+    "files/sample_datasets",
+    "files/sample_datasets/bronze",
+    "files/sample_datasets/silver",
+    "files/sample_datasets/gold",
+    "files/sql_rules",
+    "__pycache__",
+    ".git",
+    ".pytest_cache",
+]
+
+headless = true
+enableCORS = false
+enableXsrfProtection = false
+
+[client]
+showSidebarNavigation = false
+
+[theme]
+base = "light"
+primaryColor = "#009639"
+
+[browser]
+gatherUsageStats = false

@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+data/extracts/bronze/*.parquet 
+data/extracts/**/*.xlsx
+data/extracts/**/*.csv 
+app.log
+*.py[cod]
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local databases / caches
+*.db
+*.sqlite
+*.sqlite3
+*.duckdb
+.cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.local
+
+# Engine-generated parquet cache (kept next to source extracts)
+data/extracts/**/*.parquet
+
+# Temp / output
+outputs/
+temp/

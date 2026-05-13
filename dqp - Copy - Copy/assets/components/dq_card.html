@@ -1,0 +1,22 @@
+<style>
+    .kpi-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 110px;
+        background-color: white;
+        border: 1px solid #E5E7EB;
+        border-top: 2px solid #009639;
+        padding: 14px 16px;
+        border-radius: 0;
+        margin-bottom: 12px;
+    }
+    .kpi-card.warn  { border-top-color: #D97706; }
+    .kpi-card.crit  { border-top-color: #DC2626; }
+    .kpi-card.info  { border-top-color: #2563EB; }
+</style>
+<div class="kpi-card">
+    <div style="font-size: 0.68rem; color: #6B7280; text-transform: uppercase; font-weight: 600; letter-spacing: 0.08em;">{title}</div>
+    <div style="font-size: 1.9rem; font-weight: 700; color: #111827; line-height: 1; margin-top: 6px;">{value}</div>
+    {delta_html}
+</div>

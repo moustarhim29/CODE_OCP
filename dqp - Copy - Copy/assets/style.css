@@ -1,0 +1,388 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --primary-green: #009639;
+    --dark-green: #007A30;
+    --sidebar-bg: #1A1D23;
+    --sidebar-border: #2A2E38;
+    --sidebar-text: #9CA3AF;
+    --sidebar-active-bg: #222631;
+    --background-light: #F4F5F7;
+    --neutral-dark: #111827;
+    --neutral-border: #E5E7EB;
+    --text-muted: #6B7280;
+    --text-secondary: #374151;
+
+    --score-critical: #991B1B;
+    --score-poor: #9A3412;
+    --score-warning: #92400E;
+    --score-moderate: #365314;
+    --score-good: #166534;
+    --score-excellent: #166534;
+    --score-null: #4B5563;
+
+    --score-critical-bg: #FEF2F2;
+    --score-poor-bg: #FFF7ED;
+    --score-warning-bg: #FFFBEB;
+    --score-moderate-bg: #F7FEE7;
+    --score-good-bg: #F0FDF4;
+    --score-excellent-bg: #F0FDF4;
+    --score-null-bg: #F3F4F6;
+}
+
+body, .stApp {
+    font-family: 'Inter', sans-serif;
+}
+
+span.material-icons,
+span.material-symbols-rounded {
+    font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
+}
+
+.stApp {
+    background-color: var(--background-light);
+}
+
+h1, h2 {
+    color: var(--neutral-dark) !important;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    margin-bottom: 0px !important;
+    padding-bottom: 0px !important;
+}
+
+h3 {
+    color: var(--text-secondary) !important;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Dark sidebar */
+[data-testid="stSidebar"] {
+    background-color: var(--sidebar-bg) !important;
+    border-right: none;
+}
+
+[data-testid="stSidebar"] * {
+    color: var(--sidebar-text);
+}
+
+[data-testid="stSidebar"] h2 {
+    color: #fff !important;
+    font-size: 1rem;
+}
+
+a.st-anchor {
+    display: none !important;
+}
+
+/* Buttons */
+.stButton>button {
+    background-color: var(--primary-green);
+    color: white;
+    border-radius: 2px;
+    border: none;
+    padding: 8px 20px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    transition: background-color 0.15s;
+    width: 100%;
+}
+
+.stButton>button:hover {
+    background-color: var(--dark-green);
+    color: white;
+}
+
+[data-testid="stSidebar"] .stButton>button {
+    background-color: transparent;
+    color: var(--sidebar-text);
+    border-radius: 0;
+    border: none;
+    border-left: 2px solid transparent;
+    padding: 8px 16px;
+    font-weight: 500;
+    font-size: 0.82rem;
+    text-transform: none;
+    letter-spacing: 0;
+    justify-content: flex-start;
+    text-align: left;
+    box-shadow: none;
+    transition: all 0.1s;
+}
+
+[data-testid="stSidebar"] .stButton>button:hover {
+    background-color: rgba(255,255,255,0.05) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    border-left-color: transparent !important;
+}
+
+[data-testid="stSidebar"] .stButton>button[kind="primary"] {
+    background-color: var(--sidebar-active-bg) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    border-left: 2px solid var(--primary-green) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+}
+
+[data-testid="stSidebar"] .stButton>button[kind="secondary"] {
+    background-color: transparent !important;
+    color: var(--sidebar-text) !important;
+    border-left: 2px solid transparent !important;
+    border-radius: 0 !important;
+    font-weight: 400 !important;
+    box-shadow: none !important;
+    border-top: none !important;
+    border-right: none !important;
+    border-bottom: none !important;
+}
+
+[data-testid="stSidebar"] .stButton>button p {
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-section-header {
+    margin-top: 24px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #4B5563;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+    padding-left: 16px;
+}
+
+/* Sidebar expanders */
+[data-testid="stSidebar"] [data-testid="stExpander"] details {
+    border: none !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    color: #4B5563 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.1em !important;
+    padding: 16px 16px 4px 16px !important;
+    margin: 0 !important;
+    background-color: transparent !important;
+    border: none !important;
+    position: relative;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary svg {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: #4B5563;
+    width: 14px !important;
+    height: 14px !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] summary::before,
+[data-testid="stSidebar"] [data-testid="stExpander"] summary::after {
+    display: none !important;
+    content: none !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpanderDetails"] {
+    padding: 2px 0 8px 0 !important;
+    gap: 0 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stExpander"] .stElementContainer {
+    margin-bottom: 0 !important;
+}
+
+/* Tabs */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 0;
+    background-color: #F9FAFB;
+    border-bottom: 1px solid var(--neutral-border);
+    padding-bottom: 0;
+}
+
+.stTabs [data-baseweb="tab"] {
+    height: 40px;
+    white-space: pre-wrap;
+    background-color: transparent;
+    border-bottom: 2px solid transparent;
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0 20px;
+    border-radius: 0;
+    transition: color 0.1s;
+}
+
+.stTabs [data-baseweb="tab"]:hover {
+    color: var(--neutral-dark);
+    background-color: #F3F4F6;
+}
+
+.stTabs [aria-selected="true"] {
+    border-bottom: 2px solid var(--primary-green) !important;
+    color: var(--neutral-dark) !important;
+    background-color: #fff !important;
+}
+
+/* Health grid table */
+.health-grid-table {
+    width: 100%;
+    table-layout: auto;
+    border-collapse: collapse;
+    border: 1px solid var(--neutral-border);
+    font-size: 0.8rem;
+    background-color: white;
+}
+
+.health-grid-table thead {
+    background-color: #F9FAFB;
+}
+
+.health-grid-table th {
+    padding: 8px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--neutral-border);
+    white-space: nowrap;
+}
+
+.health-grid-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+    font-size: 0.8rem;
+}
+
+.health-grid-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.health-grid-table tbody tr:hover {
+    background-color: #FAFAFA;
+}
+
+/* Status badges — flat, no pills */
+.badge-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.68rem;
+    white-space: nowrap;
+    text-align: center;
+    min-width: 52px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.badge-excellent { background-color: var(--score-excellent-bg); color: var(--score-excellent); }
+.badge-good      { background-color: var(--score-good-bg);      color: var(--score-good); }
+.badge-moderate  { background-color: var(--score-moderate-bg);  color: var(--score-moderate); }
+.badge-warn      { background-color: var(--score-warning-bg);   color: var(--score-warning); }
+.badge-poor      { background-color: var(--score-poor-bg);      color: var(--score-poor); }
+.badge-alert     { background-color: var(--score-critical-bg);  color: var(--score-critical); }
+.badge-null      { background-color: var(--score-null-bg);      color: var(--score-null); }
+
+/* Domain and section headers */
+.domain-header {
+    background-color: #F9FAFB;
+    padding: 6px 14px;
+    border-left: 2px solid var(--primary-green);
+    font-weight: 600;
+    color: var(--neutral-dark);
+    margin: 10px 0 6px 0;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.subdomain-header {
+    padding: 4px 14px 4px 28px;
+    font-weight: 500;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    border-left: 1px solid var(--neutral-border);
+    margin-left: 14px;
+}
+
+/* Content cards */
+.premium-card {
+    background-color: white;
+    border: 1px solid var(--neutral-border);
+    border-radius: 0;
+    padding: 16px 20px;
+    height: 100%;
+    margin-bottom: 16px;
+}
+
+/* Radio filters */
+div[data-testid="stRadio"]>div[role="radiogroup"] {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+    border: 1px solid var(--neutral-border);
+    width: fit-content;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label {
+    background-color: #F9FAFB;
+    border: none !important;
+    border-right: 1px solid var(--neutral-border) !important;
+    border-radius: 0 !important;
+    padding: 5px 14px !important;
+    cursor: pointer;
+    transition: background-color 0.1s;
+    margin: 0;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label:last-child {
+    border-right: none !important;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label:hover {
+    background-color: #F3F4F6;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label[data-checked="true"] {
+    background-color: var(--neutral-dark) !important;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label>div:first-child {
+    display: none;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label p {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin: 0;
+}
+
+div[data-testid="stRadio"]>div[role="radiogroup"]>label[data-checked="true"] p {
+    color: white !important;
+}

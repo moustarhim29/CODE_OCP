@@ -1,0 +1,86 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${DQ_PG_USER:-dqp}
+      POSTGRES_PASSWORD: ${DQ_PG_PASSWORD:-dqp}
+      POSTGRES_DB: ${DQ_PG_DB:-dqp}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "${DQ_PG_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DQ_PG_USER:-dqp} -d ${DQ_PG_DB:-dqp}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  streamlit-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dqp-app:latest
+    ports:
+      - "8502:8502"
+    volumes:
+      - .:/app
+      - app_data:/app/data
+      - parquet_cache:/app/data/extracts/_cache
+    env_file:
+      - .env
+    environment:
+      - STREAMLIT_SERVER_PORT=8502
+      - STREAMLIT_SERVER_HEADLESS=true
+      - STREAMLIT_SERVER_ENABLE_CORS=false
+      - STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false
+      - STREAMLIT_SERVER_RUN_ON_SAVE=true
+      - STREAMLIT_SERVER_FILE_WATCHER_TYPE=poll
+      - STREAMLIT_SERVER_FOLDER_WATCH_BLACKLIST=/app/data
+      - DQ_PLATFORM_URL=http://localhost:8502
+      - DQ_PARQUET_CACHE_DIR=/app/data/extracts/_cache
+      - DQ_PG_HOST=postgres
+      - DQ_PG_PORT=${DQ_PG_PORT:-5432}
+      - DQ_PG_USER=${DQ_PG_USER:-dqp}
+      - DQ_PG_PASSWORD=${DQ_PG_PASSWORD:-dqp}
+      - DQ_PG_DB=${DQ_PG_DB:-dqp}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: dqp-app:latest 
+    # The Dockerfile sets ENTRYPOINT=["streamlit", ...] for the streamlit-app
+    # service. We must reset it here, otherwise `command: ["python","worker.py"]`
+    # is appended as arguments to streamlit and the worker never starts.
+    entrypoint: ["python"]
+    command: ["worker.py"]
+    volumes:
+      - .:/app
+      - app_data:/app/data
+      - parquet_cache:/app/data/extracts/_cache
+    env_file:
+      - .env
+    environment:
+      - DQ_PARQUET_CACHE_DIR=/app/data/extracts/_cache
+      - DQ_PG_HOST=postgres
+      - DQ_PG_PORT=${DQ_PG_PORT:-5432}
+      - DQ_PG_USER=${DQ_PG_USER:-dqp}
+      - DQ_PG_PASSWORD=${DQ_PG_PASSWORD:-dqp}
+      - DQ_PG_DB=${DQ_PG_DB:-dqp}
+      - PYTHONUNBUFFERED=1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  app_data:
+  parquet_cache:
