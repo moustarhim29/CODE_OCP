@@ -1,0 +1,8 @@
+pandas
+openpyxl
+great-expectations
+duckdb
+psycopg2-binary
+streamlit
+plotly
+python-dotenv
